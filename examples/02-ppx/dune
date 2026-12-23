@@ -1,0 +1,8 @@
+(executable
+ (name main)
+ (modes js wasm)
+ (preprocess
+  (pps tyxml-ppx))
+ (libraries js_of_ocaml-tyxml))
+
+(include ../page.inc)

@@ -1,0 +1,6 @@
+(executable
+ (name main)
+ (modes js wasm)
+ (libraries eliom.client))
+
+(include ../page.inc)
