@@ -1,0 +1,4 @@
+; vendor/ may hold a link to a source checkout of Ocsigen Toolkit, to build
+; the examples against it (see README.md). It is not ours to format.
+
+(vendored_dirs vendor)

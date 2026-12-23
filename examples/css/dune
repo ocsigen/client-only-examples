@@ -1,0 +1,28 @@
+; The style sheets of Ocsigen Toolkit used by the examples. They come from
+; vendor/ocsigen-toolkit when it exists (see README.md), otherwise from the
+; share directory of the installed package, which ocamlfind does not give: it
+; is found next to the library directory, as in an opam switch.
+
+(rule
+ (targets
+  ot_carousel.css
+  ot_color_picker.css
+  ot_datetime.css
+  ot_drawer.css
+  ot_form.css
+  ot_icons.css
+  ot_popup.css
+  ot_spinner.css
+  ot_tip.css
+  ot_tongue.css)
+ (deps
+  (universe)
+  (glob_files %{workspace_root}/vendor/ocsigen-toolkit/css/*.css))
+ (action
+  (system
+   "d=../../vendor/ocsigen-toolkit/css; [ -d $d ] || d=\"$(ocamlfind query ocsigen-toolkit)/../../share/ocsigen-toolkit/css\"; for f in %{targets}; do cp \"$d/$f\" .; done")))
+
+(alias
+ (name default)
+ (deps
+  (glob_files *.css)))
