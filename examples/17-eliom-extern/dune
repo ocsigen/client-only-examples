@@ -1,0 +1,12 @@
+(executable
+ (name main)
+ (modes js wasm)
+ (preprocess
+  (pps js_of_ocaml-ppx))
+ (libraries eliom.client))
+
+(include ../page.inc)
+
+(alias
+ (name default)
+ (deps data.json))

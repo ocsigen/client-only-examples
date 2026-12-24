@@ -26,6 +26,7 @@ Each example adds one feature to the previous ones:
 | `14-ot-drawer-tip` | `Ot.Drawer` (side menu) and `Ot.Tip` (tooltip) |
 | `15-ot-form` | `Ot.Form`: reactive inputs, checkbox, password |
 | `16-ot-tongue` | `Ot.Tongue`, a panel sliding from a side of the screen |
+| `17-eliom-extern` | Typed links, forms and requests to external services (`Eliom.Service.extern`) |
 
 ## Building
 
@@ -60,9 +61,9 @@ ln -s /path/to/ocsigen-toolkit vendor/ocsigen-toolkit
 
 ## Running
 
-The JavaScript versions can be opened directly from the file system. The
-WebAssembly versions must be served over HTTP, for example with Ocsigen
-Server:
+The JavaScript versions can be opened directly from the file system (except
+17, which loads a file). The WebAssembly versions must be served over HTTP,
+for example with Ocsigen Server:
 
 ```sh
 ocsigenserver --serve _build/default/examples --directory-listing
