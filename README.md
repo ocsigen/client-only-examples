@@ -27,6 +27,7 @@ Each example adds one feature to the previous ones:
 | `15-ot-form` | `Ot.Form`: reactive inputs, checkbox, password |
 | `16-ot-tongue` | `Ot.Tongue`, a panel sliding from a side of the screen |
 | `17-eliom-extern` | Typed links, forms and requests to external services (`Eliom.Service.extern`) |
+| `18-standalone-services` | An application with several pages: services created on the client (`Eliom.Standalone.Service`), links, forms, URLs and back button |
 
 ## Building
 
@@ -43,8 +44,9 @@ version and `wasm.html` the WebAssembly one. Use `--profile release` for
 optimised, smaller files.
 
 The examples using Eliom (08 and after) need its standalone mode, for pages
-that no Eliom server sent: it is not released yet. Build them against a source
-checkout of Eliom with this mode, linked as `vendor/eliom` (see below).
+that no Eliom server sent, and `Eliom.Standalone`: they are not released yet.
+Build them against a source checkout of Eliom with these features, linked as
+`vendor/eliom` (see below).
 
 The Ocsigen Toolkit examples need the style sheets of the Toolkit:
 `examples/css/dune` copies them from the installed package, or from
@@ -70,6 +72,10 @@ ocsigenserver --serve _build/default/examples --directory-listing
 ```
 
 then open <http://localhost:8080/>.
+
+In example 18, reloading the page of a service does not work with this
+command: the Web server should answer the URLs of the services with
+`index.html`.
 
 The `id` attributes in the examples are there so that the examples can be
 driven by automated browser tests.
