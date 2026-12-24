@@ -41,26 +41,28 @@ Each example is compiled both to JavaScript and to WebAssembly. In
 version and `wasm.html` the WebAssembly one. Use `--profile release` for
 optimised, smaller files.
 
-The examples using Eliom (08 and after) run it in the "client app" mode of
-mobile applications, by defining two JavaScript variables in the page, until
-Eliom has a mode for applications without server.
+The examples using Eliom (08 and after) need its standalone mode, for pages
+that no Eliom server sent: it is not released yet. Build them against a source
+checkout of Eliom with this mode, linked as `vendor/eliom` (see below).
 
 The Ocsigen Toolkit examples need the style sheets of the Toolkit:
 `examples/css/dune` copies them from the installed package, or from
 `vendor/ocsigen-toolkit` (see below).
 
-To build the examples against a source checkout of Ocsigen Toolkit (for
-example to test a change), link it as `vendor/ocsigen-toolkit`:
+To build the examples against source checkouts of Eliom or Ocsigen Toolkit
+(for example to test a change), link them in `vendor`:
 
 ```sh
-mkdir -p vendor && ln -s /path/to/ocsigen-toolkit vendor/ocsigen-toolkit
+mkdir -p vendor
+ln -s /path/to/eliom vendor/eliom
+ln -s /path/to/ocsigen-toolkit vendor/ocsigen-toolkit
 ```
 
 ## Running
 
-The JavaScript versions of examples 01 to 07 can be opened directly from the
-file system. The WebAssembly versions, and the examples using Eliom (which needs
-an HTTP origin), must be served over HTTP, for example with Ocsigen Server:
+The JavaScript versions can be opened directly from the file system. The
+WebAssembly versions must be served over HTTP, for example with Ocsigen
+Server:
 
 ```sh
 ocsigenserver --serve _build/default/examples --directory-listing

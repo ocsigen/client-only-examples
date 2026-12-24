@@ -4,7 +4,6 @@
 open Eliom.Content.Html
 
 let () =
-  Eliom.Client.onload @@ fun () ->
   let toggle, on = Ot.Toggle.make ~up_txt:"On" ~down_txt:"Off" () in
   let days = [|"Monday"; "Tuesday"; "Wednesday"; "Thursday"; "Friday"|] in
   let range, day = Ot.Range.make ~f:(Array.get days) (Array.length days) in

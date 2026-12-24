@@ -22,9 +22,7 @@ let add _ =
     );
   Manip.appendChild list item
 
-(* Eliom only allows manipulating D nodes once its initial load is done. *)
 let () =
-  Eliom.Client.onload @@ fun () ->
   Manip.appendChildren (Manip.Elt.body ())
     [ F.button ~a:[F.a_id "add"; F.a_onclick add] [F.txt "Add"]
     ; list

@@ -5,7 +5,6 @@
 open Eliom.Content.Html
 
 let () =
-  Eliom.Client.onload @@ fun () ->
   let name, (name_value, _set_name) =
     Ot.Form.reactive_input ~a:[F.a_id "name"; F.a_placeholder "Name"] ()
   in

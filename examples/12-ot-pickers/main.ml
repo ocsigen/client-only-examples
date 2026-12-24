@@ -12,7 +12,6 @@ let show_colour (h, s, v) =
   Printf.sprintf "#%02x%02x%02x" (c r) (c g) (c b)
 
 let () =
-  Eliom.Client.onload @@ fun () ->
   let calendar, date = Ot.Calendar.make_date_picker () in
   let clock, time, _back = Ot.Time_picker.make () in
   let picker, colour = Ot.Color_picker.make ~hsv:(210, 0.8, 0.8) () in

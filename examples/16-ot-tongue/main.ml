@@ -10,7 +10,6 @@ let show_stop = function
   | `Full_content -> "full content"
 
 let () =
-  Eliom.Client.onload @@ fun () ->
   let update, move = React.E.create () in
   let {Ot.Tongue.elt; stop_signal_after; _} =
     Ot.Tongue.tongue ~side:`Bottom

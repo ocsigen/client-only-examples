@@ -12,7 +12,6 @@ let page colour =
     [F.h2 [F.txt colour]]
 
 let () =
-  Eliom.Client.onload @@ fun () ->
   let update, change = React.E.create () in
   let length = List.length colours in
   let {Ot.Carousel.elt; pos; vis_elts; _} =

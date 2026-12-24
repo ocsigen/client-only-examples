@@ -39,7 +39,6 @@ let ask _ =
   )
 
 let () =
-  Eliom.Client.onload @@ fun () ->
   Manip.appendChildren (Manip.Elt.body ())
     [ F.button ~a:[F.a_id "open"; F.a_onclick open_popup] [F.txt "Open a popup"]
     ; F.button ~a:[F.a_id "ask"; F.a_onclick ask] [F.txt "Ask a question"]

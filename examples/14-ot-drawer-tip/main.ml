@@ -16,7 +16,6 @@ let show_tip (origin : Dom_html.element Js.t) =
   ()
 
 let () =
-  Eliom.Client.onload @@ fun () ->
   let menu, _open, _close =
     Ot.Drawer.drawer [F.ul [F.li [F.txt "Home"]; F.li [F.txt "Settings"]]]
   in
