@@ -28,6 +28,7 @@ Each example adds one feature to the previous ones:
 | `16-ot-tongue` | `Ot.Tongue`, a panel sliding from a side of the screen |
 | `17-eliom-extern` | Typed links, forms and requests to external services (`Eliom.Service.extern`) |
 | `18-standalone-services` | An application with several pages: services created on the client (`Eliom.Standalone.Service`), links, forms, URLs and back button |
+| `19-ot-pull-to-refresh` | `Ot.Pulltorefresh`: pull a list down to refresh it (touch screens) |
 
 ## Building
 
