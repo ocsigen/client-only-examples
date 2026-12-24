@@ -30,6 +30,7 @@ Each example adds one feature to the previous ones:
 | `18-standalone-services` | An application with several pages: services created on the client (`Eliom.Standalone.Service`), links, forms, URLs and back button |
 | `19-ot-pull-to-refresh` | `Ot.Pulltorefresh`: pull a list down to refresh it (touch screens) |
 | `20-ot-picture-uploader` | `Ot.Picture_uploader`: choose, preview and crop a picture, with your own upload function |
+| `21-ot-page-transition` | `Ot.Page_transition`: animation between the pages of an application |
 
 ## Building
 
@@ -75,7 +76,10 @@ ocsigenserver --serve _build/default/examples --directory-listing
 
 then open <http://localhost:8080/>.
 
-In example 18, reloading the page of a service does not work with this
+Opened from the file system, example 21 prints errors in the console: the
+browser does not let Eliom preload its style sheet. It works anyway.
+
+In examples 18 and 21, reloading the page of a service does not work with this
 command: the Web server should answer the URLs of the services with
 `index.html`.
 
