@@ -23,4 +23,6 @@
   lwt
   (eliom (>= 13.0))
   (ocsigen-toolkit (>= 5.0))
+  yojson
+  ppx_deriving_yojson
   ocamlfind))

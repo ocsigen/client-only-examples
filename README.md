@@ -32,13 +32,14 @@ Each example adds one feature to the previous ones:
 | `20-ot-picture-uploader` | `Ot.Picture_uploader`: choose, preview and crop a picture, with your own upload function |
 | `21-ot-page-transition` | `Ot.Page_transition`: animation between the pages of an application |
 | `22-drag` | An interaction made of several events: drag and drop with `Lwt_js_events` and `Lwt.pick` |
+| `23-json` | Calling a JSON API: typed decoding with ppx_deriving_yojson, JSON body, headers, errors |
 
 ## Building
 
 ```sh
 opam install dune js_of_ocaml-compiler wasm_of_ocaml-compiler js_of_ocaml-ppx \
   js_of_ocaml-lwt js_of_ocaml-tyxml tyxml-ppx react reactiveData eliom \
-  ocsigen-toolkit ocamlfind
+  ocsigen-toolkit yojson ppx_deriving_yojson ocamlfind
 dune build
 ```
 
@@ -47,10 +48,10 @@ Each example is compiled both to JavaScript and to WebAssembly. In
 version and `wasm.html` the WebAssembly one. Use `--profile release` for
 optimised, smaller files.
 
-The examples using Eliom (08 and after) need its standalone mode, for pages
-that no Eliom server sent, and `Eliom.Standalone`: they are not released yet.
-Build them against a source checkout of Eliom with these features, linked as
-`vendor/eliom` (see below).
+The examples using Eliom (08 and after, except 22) need its standalone mode, for pages
+that no Eliom server sent, `Eliom.Standalone`, and requests with a JSON body
+(for 23): they are not released yet. Build them against a source checkout of
+Eliom with these features, linked as `vendor/eliom` (see below).
 
 The Ocsigen Toolkit examples need the style sheets of the Toolkit:
 `examples/css/dune` copies them from the installed package, or from
