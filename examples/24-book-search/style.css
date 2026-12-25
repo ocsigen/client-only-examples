@@ -1,0 +1,33 @@
+body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+  font-family: sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #ccc;
+}
+
+.books {
+  padding: 0;
+  list-style: none;
+}
+
+.books li {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.books img {
+  width: 3rem;
+}
+
+.description {
+  white-space: pre-line;
+}

@@ -33,6 +33,7 @@ Each example adds one feature to the previous ones:
 | `21-ot-page-transition` | `Ot.Page_transition`: animation between the pages of an application |
 | `22-drag` | An interaction made of several events: drag and drop with `Lwt_js_events` and `Lwt.pick` |
 | `23-json` | Calling a JSON API: typed decoding with ppx_deriving_yojson, JSON body, headers, errors |
+| `24-book-search` | A complete application: search in a public Web API, several pages, spinner, reactive reading list kept in the browser |
 
 ## Building
 
@@ -78,10 +79,10 @@ ocsigenserver --serve _build/default/examples --directory-listing
 
 then open <http://localhost:8080/>.
 
-Opened from the file system, example 21 prints errors in the console: the
-browser does not let Eliom preload its style sheet. It works anyway.
+Opened from the file system, examples 21 and 24 print errors in the console:
+the browser does not let Eliom preload their style sheets. They work anyway.
 
-In examples 18 and 21, reloading the page of a service does not work with this
+In examples 18, 21 and 24, reloading the page of a service does not work with this
 command: the Web server should answer the URLs of the services with
 `index.html`.
 
