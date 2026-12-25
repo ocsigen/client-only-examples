@@ -4,6 +4,8 @@
 
 (generate_opam_files false)
 
+(license Unlicense)
+
 (package
  (name client_only_examples)
  (synopsis "Client-side only web programming in OCaml with Ocsigen")

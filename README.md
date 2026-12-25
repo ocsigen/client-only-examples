@@ -88,3 +88,8 @@ command: the Web server should answer the URLs of the services with
 
 The `id` attributes in the examples are there so that the examples can be
 driven by automated browser tests.
+
+## License
+
+These examples are in the public domain ([Unlicense](LICENSE)): copy what you
+need.
