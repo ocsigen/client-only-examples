@@ -31,6 +31,7 @@ Each example adds one feature to the previous ones:
 | `19-ot-pull-to-refresh` | `Ot.Pulltorefresh`: pull a list down to refresh it (touch screens) |
 | `20-ot-picture-uploader` | `Ot.Picture_uploader`: choose, preview and crop a picture, with your own upload function |
 | `21-ot-page-transition` | `Ot.Page_transition`: animation between the pages of an application |
+| `22-drag` | An interaction made of several events: drag and drop with `Lwt_js_events` and `Lwt.pick` |
 
 ## Building
 
