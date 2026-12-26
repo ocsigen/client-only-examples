@@ -1,8 +1,6 @@
 (* Eliom's client-side HTML in a plain js_of_ocaml program: D nodes, Manip,
-   and reactive nodes from Eliom.Content.Html.R. There is no Eliom server:
-   the page runs Eliom in the "client app" mode of mobile applications, by
-   defining [__eliom_server] and [__eliom_app_name] (see index.html). Eliom
-   also adds a <base> element to the head of the page. *)
+   and reactive nodes from Eliom.Content.Html.R. There is no Eliom server.
+   Eliom adds a <base> element to the head of the page. *)
 
 open Eliom.Content.Html
 
