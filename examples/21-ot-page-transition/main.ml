@@ -59,5 +59,5 @@ let () =
     (F.p [F.a ~a:[F.a_id "other"] ~service:other [F.txt "Other page"] ()]);
   register other "Other"
     (F.p [F.a ~a:[F.a_id "main"] ~service:main [F.txt "Home"] ()]);
-  Eliom.Standalone.start ~default:main ();
+  Lwt.async (fun () -> Eliom.Standalone.start ~default:main);
   Transition.install_global_handler ~take_screenshot ~animation_type ()

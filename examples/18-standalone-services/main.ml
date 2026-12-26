@@ -76,4 +76,4 @@ let () =
 
 (* The first page: the one of the URL if a service matches it, the main page
    otherwise. *)
-let () = Eliom.Standalone.start ~default:main ()
+let () = Lwt.async (fun () -> Eliom.Standalone.start ~default:main)

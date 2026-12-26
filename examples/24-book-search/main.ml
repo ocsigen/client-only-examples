@@ -162,4 +162,4 @@ let () =
   Eliom.Registration.Html.register ~service:home home_page;
   Eliom.Registration.Html.register ~service:search search_page;
   Eliom.Registration.Html.register ~service:book book_page;
-  Eliom.Standalone.start ~default:home ()
+  Lwt.async (fun () -> Eliom.Standalone.start ~default:home)
