@@ -53,13 +53,14 @@ let add_post new_post =
   let+ text =
     Eliom.Client.call_service ~service:create_post
       ~headers:["Authorization", "Bearer my-token"]
-      () ("application/json", json)
+      ()
+      (Some ("application/json", json))
   in
   decode post_of_yojson text
 
 let remove_post id =
-  (* No body: empty content type and content *)
-  let+ _ = Eliom.Client.call_service ~service:delete_post id ("", "") in
+  (* [None]: no body *)
+  let+ _ = Eliom.Client.call_service ~service:delete_post id None in
   ()
 
 (* The page *)
