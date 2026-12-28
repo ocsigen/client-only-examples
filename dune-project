@@ -11,7 +11,7 @@
  (synopsis "Client-side only web programming in OCaml with Ocsigen")
  (allow_empty)
  (depends
-  (ocaml (>= 4.14))
+  (ocaml (>= 5.1))
   (dune (>= 3.17))
   (js_of_ocaml-compiler (>= 6.5))
   (wasm_of_ocaml-compiler (>= 6.5))
