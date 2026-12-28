@@ -1066,14 +1066,18 @@ main button.show-code {
     color: var(--on-accent);
 }
 
-/* Calendar: it fits in its container */
+/* Calendar: the colors of the site */
 
 .ot-c-table {
-    width: 100%;
-}
-
-.ot-c-table th:not(.ot-c-header) {
-    padding: 0;
+    --ot-c-accent: var(--accent);
+    --ot-c-on-accent: var(--on-accent);
+    --ot-c-highlight: var(--soft);
+    --ot-c-background: var(--card);
+    --ot-c-text: var(--text);
+    --ot-c-muted: var(--muted);
+    --ot-c-disabled: color-mix(in srgb, var(--muted) 50%, var(--card));
+    --ot-c-border: var(--border);
+    --ot-c-hover: var(--soft);
 }
 
 /* Form */
