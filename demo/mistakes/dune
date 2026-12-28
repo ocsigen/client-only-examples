@@ -1,0 +1,40 @@
+; Programs that the compiler refuses. The site shows them, with its answers:
+; `dune test` checks that these are still the ones of the compiler. The
+; messages change with the version of OCaml.
+
+(rule
+ (alias runtest)
+ (enabled_if
+  (>= %{ocaml_version} 5.4))
+ (action
+  (progn
+   (diff list.expected list.output)
+   (diff attribute.expected attribute.output)
+   (diff image.expected image.output))))
+
+(rule
+ (deps (universe))
+ (action
+  (with-stderr-to
+   list.output
+   (with-accepted-exit-codes
+    2
+    (run ocamlfind ocamlc -package tyxml -c %{dep:list.ml})))))
+
+(rule
+ (deps (universe))
+ (action
+  (with-stderr-to
+   attribute.output
+   (with-accepted-exit-codes
+    2
+    (run ocamlfind ocamlc -package tyxml -c %{dep:attribute.ml})))))
+
+(rule
+ (deps (universe))
+ (action
+  (with-stderr-to
+   image.output
+   (with-accepted-exit-codes
+    2
+    (run ocamlfind ocamlc -package tyxml -c %{dep:image.ml})))))
