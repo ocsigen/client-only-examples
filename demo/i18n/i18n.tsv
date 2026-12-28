@@ -1,0 +1,229 @@
+brand	OCaml in the browser	OCaml dans le navigateur
+menu	Menu	Menu
+home	Home	Accueil
+back_to_ocsigen	Back to ocsigen.org	Retour à ocsigen.org
+other_language	Français	English
+stars	{{done_ %d}}/{{total %d}} missions	{{done_ %d}}/{{total %d}} missions
+start_again	Start the missions again from the beginning	Recommencer les missions depuis le début
+hero_title	Web applications in OCaml, without a server	Des applications Web en OCaml, sans serveur
+hero_lead	This site is an example of purely client-side programming: one OCaml program, running in your browser, and a few static files. Buttons, drawings, widgets, pages, translations: the compiler has checked them all. With Ocsigen, you can also program the client and the server together, in almost the same way.	Ce site est un exemple de programmation uniquement côté client : un programme OCaml, qui tourne dans votre navigateur, et quelques fichiers statiques. Boutons, dessins, widgets, pages, traductions : le compilateur a tout vérifié. Avec Ocsigen, vous pouvez aussi programmer le client et le serveur ensemble, presque de la même façon.
+hero_start	Start the tour	Commencer la visite
+hero_continue	Continue the tour	Continuer la visite
+tour_title	Nine stops, nine small missions	Neuf étapes, neuf petites missions
+tour_lead	Each stop has something to play with, the code that does it, and a mission. Your progress is kept in this browser, and nowhere else.	Chaque étape propose de quoi jouer, le code correspondant, et une mission. Votre progression est gardée dans ce navigateur, et nulle part ailleurs.
+mission	Your mission	Votre mission
+mission_done	Mission accomplished!	Mission accomplie !
+next_stop	Next stop	Étape suivante
+previous_stop	Previous stop	Étape précédente
+code	The code	Le code
+lines	{{n %d}} lines	{{n %d}} lignes
+code_all	This is the real code: it is copied into the page when the site is compiled.	C'est le vrai code : il est copié dans la page à la compilation du site.
+how	How it works	Comment ça marche
+guide	Read more	En savoir plus
+example	See a smaller example	Voir un exemple plus petit
+all_done_title	You have seen it all!	Vous avez tout vu !
+all_done	Nine missions out of nine. Now it is your turn: take one of the examples, change it, and put it online. A static file server is enough.	Neuf missions sur neuf. À vous de jouer maintenant : prenez un des exemples, modifiez-le, et mettez-le en ligne. Un serveur de fichiers statiques suffit.
+all_done_guide	Open the guide	Ouvrir le guide
+all_done_examples	Get the examples	Récupérer les exemples
+close	Close	Fermer
+next_title	And then?	Et ensuite ?
+next_lead	If one day you write the server too, you keep most of this code. Eliom, the library that handles the pages of this site, also does client-server applications: the same HTML and widgets work on both sides, and the browser can call OCaml functions of the server directly.	Si un jour vous écrivez aussi le serveur, vous gardez l'essentiel de ce code. Eliom, la bibliothèque qui gère les pages de ce site, sert aussi aux applications client-serveur : le même HTML et les mêmes widgets marchent des deux côtés, et le navigateur peut appeler directement des fonctions OCaml du serveur.
+next_client_server	Client-server programming with Eliom	La programmation client-serveur avec Eliom
+next_toolkit	All the widgets of Ocsigen Toolkit	Tous les widgets d'Ocsigen Toolkit
+next_source	The source code of this site	Le code source de ce site
+html_title	Invalid HTML does not compile	Le HTML invalide ne compile pas
+html_teaser	Three ways to break a page. Three times, the compiler says no.	Trois façons de casser une page. Trois fois, le compilateur dit non.
+html_lead	With TyXML, each HTML element is an OCaml function, and the types know the rules of HTML. If the program compiles, every element is where HTML allows it, with attributes that it can have. SVG pictures work the same way.	Avec TyXML, chaque élément HTML est une fonction OCaml, et les types connaissent les règles du HTML. Si le programme compile, chaque élément est à une place permise, avec des attributs auxquels il a droit. Les images SVG marchent de la même façon.
+html_mission	Look at the three mistakes, and at what the compiler answers.	Regardez les trois erreurs, et ce que répond le compilateur.
+html_mistakes	Three ways to break a page	Trois façons de casser une page
+html_mistakes_help	Choose a mistake. The message below is the real answer of the OCaml compiler.	Choisissez une erreur. Le message ci-dessous est la vraie réponse du compilateur OCaml.
+html_mistakes_how	In the type `'a elt` of an element, `'a` is the kind of element. In the first message, `[> Html_types.p ]` is what you wrote, and `[< ... ]` the list of what `ul` accepts: `Li` is there, `P` is not. Attributes work the same way: `Href` is not in the list of `p`. The description of an image is the labelled argument `~alt`: without it, the call is incomplete.	Dans le type `'a elt` d'un élément, `'a` est la sorte d'élément. Dans le premier message, `[> Html_types.p ]` est ce que vous avez écrit, et `[< ... ]` la liste de ce que `ul` accepte : `Li` y est, `P` n'y est pas. C'est pareil pour les attributs : `Href` n'est pas dans la liste de `p`. La description d'une image est l'argument étiqueté `~alt` : sans lui, l'appel est incomplet.
+mistake_list	A paragraph in a list	Un paragraphe dans une liste
+mistake_attribute	A link address on a paragraph	Une adresse de lien sur un paragraphe
+mistake_image	An image without description	Une image sans description
+mistake_you_write	You write	Vous écrivez
+mistake_answer	The compiler answers	Le compilateur répond
+html_flower	A flower in typed SVG	Une fleur en SVG typé
+html_flower_help	Shapes, lengths and rotations are typed values, not strings. And a picture is an ordinary OCaml value: here, the petals are a list.	Formes, longueurs et rotations sont des valeurs typées, pas des chaînes. Et une image est une valeur OCaml ordinaire : ici, les pétales sont une liste.
+html_flower_how	`petal` returns an ellipse, turned by an angle that depends on its number. `List.init` calls it for each petal, and `svg` takes the list. The types check pictures as they check pages: an ellipse can have the attribute `a_ry`, its vertical radius, but a line cannot.	`petal` renvoie une ellipse, tournée d'un angle qui dépend de son numéro. `List.init` l'appelle pour chaque pétale, et `svg` prend la liste. Les types vérifient les images comme les pages : une ellipse peut avoir l'attribut `a_ry`, son rayon vertical, mais pas une ligne.
+events_title	Events that you wait for	Des événements que l'on attend
+events_teaser	A game of reflexes whose code reads like its rules.	Un jeu de réflexes dont le code se lit comme la règle.
+events_lead	A click is usually a function called one day, from nowhere. With `Lwt_js_events`, it is something that you wait for: “wait for a click, then wait for two seconds, then...”. A whole game becomes one function, read from top to bottom.	Un clic, c'est d'habitude une fonction appelée un jour, on ne sait d'où. Avec `Lwt_js_events`, c'est quelque chose que l'on attend : « attendre un clic, puis attendre deux secondes, puis... ». Un jeu entier devient une seule fonction, qui se lit de haut en bas.
+events_mission	Win one round of the game of reflexes.	Gagnez une manche du jeu de réflexes.
+reaction_title	How fast are you?	Avez-vous de bons réflexes ?
+reaction_help	`Lwt.pick` waits for the first of two things: the end of the delay, or a click that comes too early. The other one is cancelled, and nothing is left behind.	`Lwt.pick` attend la première de deux choses : la fin du délai, ou un clic qui arrive trop tôt. L'autre est annulée, sans rien laisser derrière elle.
+reaction_how	`Lwt_js_events.click` returns a promise (the type `Lwt.t`), which the next click resolves. `let*` waits for a promise without blocking the browser, like `await` in JavaScript. The state of the game is simply the line where the program waits: there is nothing to remember between two callbacks. The button is made with the module `D` because the program needs this very button: `To_dom` gives its DOM node. With `F`, `To_dom` would create another button, not the one of the page.	`Lwt_js_events.click` renvoie une promesse (le type `Lwt.t`), que le prochain clic résout. `let*` attend une promesse sans bloquer le navigateur, comme `await` en JavaScript. L'état du jeu est simplement la ligne où le programme attend : il n'y a rien à mémoriser entre deux callbacks. Le bouton est créé avec le module `D`, car le programme a besoin de ce bouton précis : `To_dom` donne son nœud DOM. Avec `F`, `To_dom` créerait un autre bouton, pas celui de la page.
+reaction_start	Click to start	Cliquez pour commencer
+reaction_wait	Wait for the green light...	Attendez le feu vert...
+reaction_go	Click now!	Cliquez !
+reaction_early	Too early! Click to try again.	Trop tôt ! Cliquez pour recommencer.
+reaction_result	{{ms %d}} ms. Click to play again.	{{ms %d}} ms. Cliquez pour rejouer.
+loops_title	As many clicks as you can	Cliquez, cliquez, cliquez
+loops_help	Each click starts a task of one second. What about the clicks that come in the meantime? It depends on the loop: here are four, on the same button. Click five or six times, quickly.	Chaque clic lance une tâche d'une seconde. Et les clics qui arrivent pendant ce temps ? Tout dépend de la boucle : en voici quatre, sur le même bouton. Cliquez cinq ou six fois, vite.
+loops_how	The function `handler` returns a promise, resolved when the task is finished. `clicks` and `buffered_loop` wait for it before they handle another click, the two others do not. The event is an argument of the loops: they also work with `keydown`, for example. `clicks` is short for `seq_loop click`.	La fonction `handler` renvoie une promesse, résolue quand la tâche est finie. `clicks` et `buffered_loop` l'attendent avant de traiter un autre clic, les deux autres non. L'événement est un argument des boucles : elles marchent aussi avec `keydown`, par exemple. `clicks` est un raccourci pour `seq_loop click`.
+loops_button	Click me, quickly!	Cliquez vite !
+loops_clicks	ignores them: a double click does not send a request twice	les ignore : un double clic n'envoie pas deux fois la requête
+loops_buffered	keeps them for later, one at a time	les garde pour plus tard, un à la fois
+loops_async	handles them all at the same time	les traite tous en même temps
+loops_limited	waits until you stop, and handles the last one	attend que vous vous arrêtiez, et traite le dernier
+loops_count	{{n %d}} done	{{n %d}} traité{{{several?s||}}}
+drawing_title	A gesture is a function	Un geste est une fonction
+drawing_teaser	Draw with the mouse, or with ten fingers.	Dessinez à la souris, ou avec vos dix doigts.
+drawing_lead	Press, move, release, or give up with Escape: a gesture has several events and some memory. Here, it is one function, with local variables. Each stroke has its own, so ten fingers can draw at the same time: the code only checks which finger moves.	Appuyer, bouger, relâcher, ou renoncer avec Échap : un geste, c'est plusieurs événements et un peu de mémoire. Ici, c'est une seule fonction, avec des variables locales. Chaque trait a les siennes, donc dix doigts peuvent dessiner en même temps : le code vérifie seulement quel doigt bouge.
+drawing_mission	Draw something in at least three strokes.	Dessinez quelque chose en au moins trois traits.
+drawing_demo	The drawing board	L'ardoise
+drawing_help	Press Escape in the middle of a stroke: it disappears. This is one more case in the list given to `Lwt.pick`.	Appuyez sur Échap au milieu d'un trait : il disparaît. C'est un cas de plus dans la liste donnée à `Lwt.pick`.
+drawing_how	At each press, `async_loop pointerdown` calls `stroke`, without waiting for the end of the other strokes. In `stroke`, `Lwt.pick` runs three promises together: one follows the moves, one waits for the end of the stroke, one for Escape. The first one to finish cancels the others, and removes their event listeners. The stroke is an SVG path, whose attribute `d` is a signal.	À chaque appui, `async_loop pointerdown` appelle `stroke`, sans attendre la fin des autres traits. Dans `stroke`, `Lwt.pick` lance trois promesses ensemble : une suit les mouvements, une attend la fin du trait, une attend Échap. La première qui se termine annule les autres, et retire leurs écouteurs d'événements. Le trait est un chemin SVG, dont l'attribut `d` est un signal.
+drawing_label	Drawing board	Ardoise
+drawing_clear	Clear the board	Effacer l'ardoise
+reactive_title	A page that updates itself	Une page qui se met à jour toute seule
+reactive_teaser	Reactive programming: move a slider, and everything that depends on it follows.	La programmation réactive : bougez un curseur, et tout ce qui en dépend suit.
+reactive_lead	This is called reactive programming: you describe how the page depends on the data, and the page follows the data. The data are in signals, which are values that change with time. The total, the chart and the price for each guest are computed from them. No code updates the page, so it cannot be out of date.	C'est ce qu'on appelle la programmation réactive : vous décrivez comment la page dépend des données, et la page suit les données. Celles-ci sont dans des signaux, c'est-à-dire des valeurs qui changent avec le temps. Le total, le graphique et la part de chaque invité sont calculés à partir d'eux. Aucun code ne met la page à jour : elle ne peut donc pas être en retard sur les données.
+reactive_mission	Add an expense to the party.	Ajoutez une dépense à la fête.
+budget_title	Let's organize a party	Organisons une fête
+budget_help	Move the sliders, remove a line, invite more people. Then go to another stop and come back: the signals are ordinary OCaml values, so they are still there.	Bougez les curseurs, enlevez une ligne, invitez plus de monde. Puis allez voir une autre étape et revenez : les signaux sont des valeurs OCaml ordinaires, donc ils sont toujours là.
+budget_how	`React.S.create` returns a signal, and the function that changes it. `React.S.map` and `React.S.l2` compute a new signal from one or two others. In the page, the functions of the module `R`, such as `R.txt`, take a signal where those of `F` take a value. There is no virtual DOM: when a signal changes, only the nodes that use it change. The expenses are in an `RList`, a reactive list: adding a line does not build the others again. (This `React` is an OCaml library, not the JavaScript one.)	`React.S.create` renvoie un signal, et la fonction qui le modifie. `React.S.map` et `React.S.l2` calculent un nouveau signal à partir d'un ou deux autres. Dans la page, les fonctions du module `R`, comme `R.txt`, prennent un signal là où celles de `F` prennent une valeur. Il n'y a pas de DOM virtuel : quand un signal change, seuls les nœuds qui l'utilisent changent. Les dépenses sont dans une `RList`, une liste réactive : ajouter une ligne ne reconstruit pas les autres. (Ce `React` est une bibliothèque OCaml, pas celle de JavaScript.)
+budget_new	One more expense	Une dépense de plus
+budget_add	Add	Ajouter
+budget_remove	Remove {{name}}	Enlever {{name}}
+budget_total	Total: {{n %d}} €	Total : {{n %d}} €
+budget_each	{{guests %d}} guest{{{several?s||}}}, {{price %.0f}} € per person	{{guests %d}} invité{{{several?s||}}}, {{price %.0f}} € par personne
+budget_guests	Number of guests	Nombre d'invités
+budget_chart	Share of each expense	Part de chaque dépense
+clock_title	The time is a signal too	L'heure aussi est un signal
+clock_help	Here, nobody moves a slider: the time changes by itself, and the hands follow it.	Ici, personne ne bouge de curseur : l'heure change toute seule, et les aiguilles la suivent.
+clock_how	The signal `time` contains the number of seconds since midnight, and a loop changes it every second. `React.S.map` computes the angle of a hand from it. Attributes can be reactive, like texts: `R.a_transform` takes the signal of this angle, and nothing else changes in the page. `while_active` stops the loop when you leave the page.	Le signal `time` contient le nombre de secondes depuis minuit, et une boucle le modifie chaque seconde. `React.S.map` en déduit l'angle d'une aiguille. Les attributs peuvent être réactifs, comme les textes : `R.a_transform` prend le signal de cet angle, et rien d'autre ne change dans la page. `while_active` arrête la boucle quand vous quittez la page.
+widgets_title	Widgets that are ready to use	Des widgets prêts à l'emploi
+widgets_teaser	Popups, calendars, carousels... and a new color for this site.	Popups, calendriers, carrousels... et une nouvelle couleur pour ce site.
+widgets_lead	Ocsigen Toolkit has the widgets that most applications need, for computers and for touch screens. Many of them give their value as a signal, so what you have just learned works with them.	Ocsigen Toolkit contient les widgets dont la plupart des applications ont besoin, pour ordinateurs et écrans tactiles. Beaucoup donnent leur valeur sous la forme d'un signal, donc ce que vous venez d'apprendre marche avec eux.
+widgets_mission	Change the color of this site.	Changez la couleur de ce site.
+widgets_how	A widget is an ordinary function. It returns the element to put in the page and, often, a signal: `let calendar, date = Ot.Calendar.make_date_picker ()`. You use the signal `date` like any other one, for example with `React.S.map`. In the other direction, the program moves the carousel or the tongue with a React event, made by `React.E.create`: this is not an event of the browser, but a sequence of values that the program sends.	Un widget est une fonction ordinaire. Elle renvoie l'élément à mettre dans la page et, souvent, un signal : `let calendar, date = Ot.Calendar.make_date_picker ()`. Le signal `date` s'utilise comme n'importe quel autre, par exemple avec `React.S.map`. Dans l'autre sens, le programme déplace le carrousel ou la languette avec un événement React, créé par `React.E.create` : ce n'est pas un événement du navigateur, mais une suite de valeurs que le programme envoie.
+widgets_code	Show the code	Voir le code
+widgets_more	There are more: drawer (the menu of this site), page transitions (between its pages), spinner (at stop 7), swipe, pull to refresh, range, tooltip...	Il y en a d'autres : tiroir (le menu de ce site), transitions (entre ses pages), spinner (à l'étape 7), balayage, tirer pour rafraîchir, choix d'une valeur, infobulle...
+color_title	Color picker	Sélecteur de couleur
+color_help	The color of the site is a signal. Move the picker, and watch the page follow.	La couleur du site est un signal. Bougez le sélecteur, et regardez la page suivre.
+color_dark	Dark	Sombre
+color_light	Light	Clair
+popup_title	Popup	Popup
+popup_help	A question to the user is a function that returns a promise of the answer. No callback.	Une question à l'utilisateur est une fonction qui renvoie la promesse d'une réponse. Pas de callback.
+popup_ask	Ask me a question	Posez-moi une question
+popup_question	Would you like some tea?	Voulez-vous du thé ?
+popup_yes	Yes	Oui
+popup_no	No	Non
+popup_tea	Tea it is.	Va pour un thé.
+popup_no_tea	No tea, then.	Pas de thé, alors.
+carousel_title	Carousel	Carrousel
+carousel_help	Swipe with your finger, or use the buttons.	Faites glisser avec le doigt, ou utilisez les boutons.
+carousel_1	One program	Un seul programme
+carousel_2	One language	Un seul langage
+carousel_3	Zero servers	Zéro serveur
+carousel_previous	Previous	Précédent
+carousel_next	Next	Suivant
+calendar_title	Calendar	Calendrier
+calendar_help	Choose a day. The sentence follows the signal of the calendar.	Choisissez un jour. La phrase suit le signal du calendrier.
+calendar_result	See you in {{n %d}} day{{{several?s||}}}.	On se voit dans {{n %d}} jour{{{several?s||}}}.
+calendar_today	See you today.	On se voit aujourd'hui.
+calendar_past	This day is over.	Ce jour est passé.
+calendar_days	Su Mo Tu We Th Fr Sa	Di Lu Ma Me Je Ve Sa
+calendar_months	Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec	Janv Févr Mars Avr Mai Juin Juil Août Sept Oct Nov Déc
+form_title	Form	Formulaire
+form_help	The button waits until everything is filled in. Nothing is sent.	Le bouton attend que tout soit rempli. Rien n'est envoyé.
+form_name	Name	Nom
+form_password	Password, 8 characters or more	Mot de passe, 8 caractères ou plus
+form_terms	I like OCaml	J'aime OCaml
+form_submit	Sign up	S'inscrire
+form_welcome	Welcome, {{name}}!	Bienvenue, {{name}} !
+tongue_title	Tongue	Languette
+tongue_help	A panel that slides from the bottom of the screen, and follows your finger.	Un panneau qui glisse depuis le bas de l'écran, et suit votre doigt.
+tongue_open	Open the panel	Ouvrir le panneau
+tongue_close	Close it	Le refermer
+tongue_content	Drag me with your finger, or use the button.	Faites-moi glisser avec le doigt, ou utilisez le bouton.
+picture_title	Picture uploader	Envoi d'images
+picture_help	Choose a picture, and the part to keep. An application would send them to a Web API. This one only tells you about it.	Choisissez une image, et la partie à garder. Une application les enverrait à une API Web. Celle-ci se contente d'en parler.
+picture_choose	Choose a picture	Choisir une image
+picture_send	OK	OK
+picture_result	{{name}}, {{size %d}} kB. It has not left your browser.	{{name}}, {{size %d}} ko. Elle n'a pas quitté votre navigateur.
+services_title	Links that the compiler checks	Des liens vérifiés par le compilateur
+services_teaser	Write a postcard. Its URL is the postcard.	Écrivez une carte postale. L'URL est la carte.
+services_lead	This site has several pages, with real URLs, bookmarks and a back button, but no server to compute them: your browser does it, with Eliom. A page is a service with typed parameters. Between these pages, a link that misses a parameter, or that goes to a page that does not exist, does not compile.	Ce site a plusieurs pages, avec de vraies URL, des favoris et un bouton retour, mais aucun serveur pour les calculer : votre navigateur le fait, avec Eliom. Une page est un service aux paramètres typés. Entre ces pages, un lien auquel il manque un paramètre, ou qui mène à une page inexistante, ne compile pas.
+services_mission	Send a postcard: write it, and open its page.	Envoyez une carte postale : écrivez-la, et ouvrez sa page.
+services_demo	The postcard factory	La fabrique de cartes postales
+services_help	The form belongs to the service: its fields have the names and the types of the parameters.	Le formulaire appartient au service : ses champs ont les noms et les types des paramètres.
+services_how	`Service.create` takes the path of the page, and the names and types of its parameters: `string "to" ** string "message" ** int "hue"`. `register` gives the function that computes the page from these parameters. `F.a ~service` takes the content of the link, then the parameters: Eliom writes the URL, and a click calls the function, without any request to a server.	`Service.create` prend le chemin de la page, et les noms et les types de ses paramètres : `string "to" ** string "message" ** int "hue"`. `register` donne la fonction qui calcule la page à partir de ces paramètres. `F.a ~service` prend le contenu du lien, puis les paramètres : Eliom écrit l'URL, et un clic appelle la fonction, sans aucune requête à un serveur.
+services_links	Or follow one of these links. The compiler checks them too.	Ou suivez un de ces liens. Le compilateur les vérifie aussi.
+postcard_to	To	À
+postcard_message	Message	Message
+postcard_hue	Color	Couleur
+postcard_send	Make the postcard	Créer la carte
+postcard_title	A postcard for {{name}}	Une carte pour {{name}}
+postcard_dear	Dear {{name}},	{{name}},
+postcard_share	This page was computed from its URL by your browser. Copy the URL, send it to a friend: they will see the same card. Then try the back button.	Cette page a été calculée par votre navigateur à partir de son URL. Copiez l'URL, envoyez-la à quelqu'un : la même carte s'affichera. Puis essayez le bouton retour.
+postcard_copy	Copy the URL	Copier l'URL
+postcard_copied	Copied!	Copiée !
+postcard_back	Write another one	En écrire une autre
+postcard_ada	To Ada, about the Analytical Engine	À Ada, à propos de la machine analytique
+postcard_ada_text	The engine now fits in a pocket. You were right.	La machine tient maintenant dans une poche. Vous aviez raison.
+postcard_alan	To Alan, about the halting problem	À Alan, à propos du problème de l'arrêt
+postcard_alan_text	I can prove that this program stops. For all the others, you were right.	Je peux prouver que ce programme s'arrête. Pour tous les autres, vous aviez raison.
+navigation_title	This site is an Eliom application	Ce site est une application Eliom
+navigation_help	Eliom is the library that handles the pages. It also works on a server, but only its client side is used here. Every page of this site is a service, created in your browser: when you follow a link, the program computes the page, displays it, and updates the URL and the history. You can check in the network tab of your browser: no other HTML file is requested. The button opens a page from the code. Then come back with the back button.	Eliom est la bibliothèque qui gère les pages. Elle fonctionne aussi sur un serveur, mais seul son côté client est utilisé ici. Chaque page de ce site est un service, créé dans votre navigateur : quand vous suivez un lien, le programme calcule la page, l'affiche, et met à jour l'URL et l'historique. Vous pouvez le vérifier dans l'onglet réseau de votre navigateur : aucun autre fichier HTML n'est demandé. Le bouton ouvre une page depuis le code. Revenez ensuite avec le bouton retour.
+navigation_how	`site.ml` creates the services of the stops, and `main.ml` registers the function that computes each page. When you open a URL directly, the file server must send the same HTML file whatever the path, as for any single-page application: `Eliom.Standalone.start` then finds the service of this URL and displays its page. From the code, `change_page` takes a service and its parameters, like a link. `onchangepage` registers a function that Eliom calls before the next change of page: this is how `navigation.ml` knows the pages that you have seen.	`site.ml` crée les services des étapes, et `main.ml` enregistre la fonction qui calcule chaque page. Quand vous ouvrez directement une URL, le serveur de fichiers doit envoyer le même fichier HTML quel que soit le chemin, comme pour toute application monopage : `Eliom.Standalone.start` trouve alors le service de cette URL et affiche sa page. Depuis le code, `change_page` prend un service et ses paramètres, comme un lien. `onchangepage` enregistre une fonction qu'Eliom appelle avant le prochain changement de page : c'est ainsi que `navigation.ml` connaît les pages que vous avez vues.
+navigation_count	Pages seen: {{n %d}}. HTML files requested from the server: 1.	Pages vues : {{n %d}}. Fichiers HTML demandés au serveur : 1.
+navigation_last	The last ones, since the program was loaded:	Les dernières, depuis le chargement du programme :
+navigation_open	Open a random page	Ouvrir une page au hasard
+transition_title	An animation between the pages	Une animation entre les pages
+transition_help	When you follow a link, the new page comes from the right and covers the one that you leave. When you go back, the page that you leave slides away to the right. Turn the animation off to compare. It is off at first if your system asks for reduced motion.	Quand vous suivez un lien, la nouvelle page arrive par la droite et recouvre celle que vous quittez. Quand vous revenez en arrière, la page que vous quittez repart vers la droite. Désactivez l'animation pour comparer. Elle est désactivée au départ si votre système demande de réduire les animations.
+transition_how	This is the widget `Ot.Page_transition`, installed once for the whole site. Before each change of page, it asks `take_screenshot` for a picture of the page: here, a copy of its elements. Then a CSS transition slides the new page over this copy or, when you go back, slides the copy away. `animation_type` chooses the direction: in the history, the pages have increasing numbers, so a smaller one means that you go back.	C'est le widget `Ot.Page_transition`, installé une seule fois pour tout le site. Avant chaque changement de page, il demande à `take_screenshot` une image de la page : ici, une copie de ses éléments. Une transition CSS fait ensuite glisser la nouvelle page sur cette copie ou, quand vous revenez en arrière, fait sortir la copie. `animation_type` choisit le sens : dans l'historique, les pages ont des numéros croissants, donc un numéro plus petit veut dire que vous revenez en arrière.
+transition_on	Turn the animation on	Activer l'animation
+transition_off	Turn the animation off	Désactiver l'animation
+books_title	No server, but plenty of data	Pas de serveur, mais plein de données
+books_teaser	Search millions of books, and keep a reading list.	Cherchez parmi des millions de livres, et composez votre liste de lecture.
+books_lead	No server of your own does not mean no data. This page calls Open Library, a public Web API. The JSON is converted to typed OCaml values as soon as it arrives, errors are handled in one place, and a spinner turns while you wait.	Ne pas avoir de serveur ne veut pas dire ne pas avoir de données. Cette page appelle Open Library, une API Web publique. Le JSON est converti en valeurs OCaml typées dès son arrivée, les erreurs sont traitées à un seul endroit, et un spinner tourne pendant que vous attendez.
+books_mission	Find a book that you like, and add it to your reading list.	Trouvez un livre qui vous plaît, et ajoutez-le à votre liste de lecture.
+books_demo	Search for a book	Chercher un livre
+books_how	In `open_library.ml`, `Service.extern` gives the address of the API and the types of its parameters, as for a page of this site. `call_service` sends the request and returns a promise. The types `doc` and `search_result` describe the JSON, and `[@@deriving of_yojson]` writes the functions that decode it. In `books.ml`, `Ot.Spinner` takes the promise of the results: it turns while you wait, then shows them, or the message of the function `error`.	Dans `open_library.ml`, `Service.extern` donne l'adresse de l'API et les types de ses paramètres, comme pour une page de ce site. `call_service` envoie la requête et renvoie une promesse. Les types `doc` et `search_result` décrivent le JSON, et `[@@deriving of_yojson]` écrit les fonctions qui le décodent. Dans `books.ml`, `Ot.Spinner` prend la promesse des résultats : il tourne pendant l'attente, puis les affiche, ou bien le message de la fonction `error`.
+books_placeholder	Title, author...	Titre, auteur...
+books_search	Search	Chercher
+books_try	No idea? Try:	Pas d'idée ? Essayez :
+books_results	Books about “{{query}}”	Livres sur « {{query}} »
+books_none	No book found.	Aucun livre trouvé.
+books_list	Your reading list	Votre liste de lecture
+books_list_help	It is kept in the storage of the browser: close the tab, come back tomorrow, it will be there. Open this page in two tabs: a change in one appears in the other.	Elle est gardée dans le stockage du navigateur : fermez l'onglet, revenez demain, elle sera là. Ouvrez cette page dans deux onglets : un changement dans l'un apparaît dans l'autre.
+books_empty	It is empty for now.	Elle est vide pour l'instant.
+books_add	Add to my list	Ajouter à ma liste
+books_remove	Remove from my list	Enlever de ma liste
+books_unreachable	Open Library cannot be reached. Are you online?	Open Library est injoignable. Êtes-vous en ligne ?
+books_error	Open Library answered with error {{code %d}}. Try again in a moment.	Open Library a répondu avec l'erreur {{code %d}}. Réessayez dans un instant.
+books_unexpected	Open Library gave an unexpected answer: {{message}}	Open Library a donné une réponse inattendue : {{message}}
+languages_title	Two languages, no missing text	Deux langues, aucun texte oublié
+languages_teaser	Change the language of the whole site in one click.	Changez la langue de tout le site en un clic.
+languages_lead	The texts are in a table with one column for each language, and ocsigen-i18n turns them into OCaml functions. A misspelled key, a forgotten parameter or a missing translation stops the build. The first time, the site chooses the language of your browser.	Les textes sont dans un tableau avec une colonne par langue, et ocsigen-i18n en fait des fonctions OCaml. Une clé mal écrite, un paramètre oublié ou une traduction manquante arrête la compilation. La première fois, le site choisit la langue de votre navigateur.
+languages_mission	Change the language of the site, with the button at the top.	Changez la langue du site, avec le bouton en haut de la page.
+apples_title	Each language has its own rules	À chaque langue ses règles
+apples_help	Zero is plural in English and singular in French. The program only says whether there is one apple, or several. Each translation does the rest, in the table.	Zéro est pluriel en anglais et singulier en français. Le programme dit seulement s'il y a une pomme, ou plusieurs. Chaque traduction fait le reste, dans le tableau.
+apples_how	Each line of the table becomes a function, and each hole of the sentence one of its labelled arguments: here, an integer `~n`, and two booleans, `~one` and `~several`. `~lang` chooses the language. Elsewhere, a syntax extension makes the call shorter: `[%i18n S.apples_number]` uses the current language.	Chaque ligne du tableau devient une fonction, et chaque trou de la phrase un de ses arguments étiquetés : ici, un entier `~n`, et deux booléens, `~one` et `~several`. `~lang` choisit la langue. Ailleurs, une extension de syntaxe raccourcit l'appel : `[%i18n S.apples_number]` utilise la langue courante.
+apples	There {{{one?is||are}}} {{n %d}} apple{{{one?||s}}} in the basket.	Il y a {{n %d}} pomme{{{several?s||}}} dans le panier.
+apples_number	Number of apples	Nombre de pommes
+apples_table	The line of the table	La ligne du tableau
+wasm_title	JavaScript or WebAssembly?	JavaScript ou WebAssembly ?
+wasm_teaser	Run the same program in both, and compare.	Faites tourner le même programme dans les deux, et comparez.
+wasm_lead	Your OCaml program is compiled once to JavaScript and once to WebAssembly, without any change. This site contains both: you can switch while you are using it.	Votre programme OCaml est compilé une fois en JavaScript et une fois en WebAssembly, sans aucun changement. Ce site contient les deux : vous pouvez passer de l'un à l'autre en pleine visite.
+wasm_mission	Measure the two computations in JavaScript and in WebAssembly. Which version wins on your machine?	Mesurez les deux calculs en JavaScript et en WebAssembly. Quelle version gagne sur votre machine ?
+mandelbrot_title	A picture made of numbers	Une image faite de nombres
+mandelbrot_help	Each point is a loop of up to 1,000 steps on floating-point numbers. Click in the picture to zoom in.	Chaque point est une boucle qui peut faire 1 000 tours sur des nombres flottants. Cliquez dans l'image pour zoomer.
+mandelbrot_how	`loop` calls itself as its last action (it is tail-recursive): both compilers turn it into a simple loop. To draw, `canvas##getContext` calls a method of a JavaScript object. Js_of_ocaml gives OCaml types to the APIs of the browser, so the compiler checks the name of the method, its arguments and its result.	`loop` s'appelle elle-même en dernière action (elle est récursive terminale) : les deux compilateurs en font une simple boucle. Pour dessiner, `canvas##getContext` appelle une méthode d'un objet JavaScript. Js_of_ocaml donne des types OCaml aux API du navigateur, donc le compilateur vérifie le nom de la méthode, ses arguments et son résultat.
+mandelbrot_label	The Mandelbrot set. Click to zoom in.	L'ensemble de Mandelbrot. Cliquer pour zoomer.
+mandelbrot_reset	Back to the first picture	Revenir à la première image
+mandelbrot_time	Computed in {{ms %d}} ms	Calculée en {{ms %d}} ms
+engine_title	Floats, then data structures	Des flottants, puis des structures de données
+engine_lead	The picture is a loop on floating-point numbers. Browsers compile such JavaScript very well: expect a tie. The formula is typical OCaml: a tree, differentiated three times with pattern matching, then evaluated for 500 values of x. There, WebAssembly is usually faster.	L'image est une boucle sur des nombres flottants. Les navigateurs compilent très bien ce genre de JavaScript : attendez-vous à une égalité. La formule est de l'OCaml typique : un arbre, dérivé trois fois par filtrage, puis évalué pour 500 valeurs de x. Là, WebAssembly est en général plus rapide.
+engine_how	Both versions come from the same OCaml bytecode: `js_of_ocaml` translates it to JavaScript, and `wasm_of_ocaml` to WebAssembly, where the garbage collector of the browser manages the memory (WasmGC). In `engine.ml`, `Sys.backend_type` tells which version is running.	Les deux versions viennent du même bytecode OCaml : `js_of_ocaml` le traduit en JavaScript, et `wasm_of_ocaml` en WebAssembly, où le ramasse-miettes du navigateur gère la mémoire (WasmGC). Dans `engine.ml`, `Sys.backend_type` dit quelle version tourne.
+engine_picture	Picture	Image
+engine_formula	Formula	Formule
+engine_measure	Measure	Mesurer
+engine_now	in use	en cours d'utilisation
+engine_none	not measured yet	pas encore mesuré
+engine_ms	{{ms %d}} ms	{{ms %d}} ms
+engine_best	best of {{n %d}}: {{ms %d}} ms	meilleur temps sur {{n %d}} : {{ms %d}} ms
+engine_switch	Switch to {{engine}}	Passer à {{engine}}
+engine_help	The page is loaded again with the other version. Your times, your missions, your reading list and your colors are kept. The party of stop 4 starts again: it was only in memory.	La page est rechargée avec l'autre version. Vos mesures, vos missions, votre liste de lecture et vos couleurs sont gardées. La fête de l'étape 4 repart de zéro : elle n'était qu'en mémoire.

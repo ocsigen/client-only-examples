@@ -27,4 +27,5 @@
   (ocsigen-toolkit (>= 5.0))
   yojson
   ppx_deriving_yojson
+  ocsigen-i18n
   ocamlfind))
