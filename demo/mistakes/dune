@@ -19,7 +19,7 @@
    list.output
    (with-accepted-exit-codes
     2
-    (run ocamlfind ocamlc -package tyxml -c %{dep:list.ml})))))
+    (run ocamlfind ocamlc -color never -package tyxml -c %{dep:list.ml})))))
 
 (rule
  (deps (universe))
@@ -28,7 +28,7 @@
    attribute.output
    (with-accepted-exit-codes
     2
-    (run ocamlfind ocamlc -package tyxml -c %{dep:attribute.ml})))))
+    (run ocamlfind ocamlc -color never -package tyxml -c %{dep:attribute.ml})))))
 
 (rule
  (deps (universe))
@@ -37,4 +37,4 @@
    image.output
    (with-accepted-exit-codes
     2
-    (run ocamlfind ocamlc -package tyxml -c %{dep:image.ml})))))
+    (run ocamlfind ocamlc -color never -package tyxml -c %{dep:image.ml})))))

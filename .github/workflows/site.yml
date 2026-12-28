@@ -1,0 +1,103 @@
+# Builds the examples and the demo, runs the tests, and publishes the demo at
+# https://ocsigen.org/client-only-examples/ after each push to main.
+#
+# GitHub Pages must be enabled, with "GitHub Actions" as source (Settings, Pages).
+name: Build and publish
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # To publish again with the current versions of Eliom and Ocsigen Toolkit
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DEMO_PATH: /client-only-examples/
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up OCaml
+        uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.4.0"
+
+      - name: Set up Binaryen
+        # wasm_of_ocaml needs a recent version
+        uses: Aandreba/setup-binaryen@v1.0.0
+        with:
+          token: ${{ github.token }}
+
+      # The examples use features of Eliom and Ocsigen Toolkit that are not
+      # released yet
+      - name: Find the latest versions of Eliom and Ocsigen Toolkit
+        id: master
+        shell: bash # with pipefail
+        run: |
+          for repository in eliom ocsigen-toolkit; do
+            sha=$(git ls-remote --exit-code "https://github.com/ocsigen/$repository.git" refs/heads/master | cut -f1)
+            echo "$repository=$sha" >> "$GITHUB_OUTPUT"
+          done
+
+      - name: Cache the opam switch
+        id: switch-cache
+        uses: actions/cache@v6
+        with:
+          path: _opam
+          key: opam-switch-${{ runner.os }}-${{ hashFiles('.github/workflows/site.yml') }}-${{ steps.master.outputs.eliom }}-${{ steps.master.outputs.ocsigen-toolkit }}
+
+      - name: Install the dependencies
+        if: steps.switch-cache.outputs.cache-hit != 'true'
+        env:
+          ELIOM: ${{ steps.master.outputs.eliom }}
+          TOOLKIT: ${{ steps.master.outputs.ocsigen-toolkit }}
+        run: |
+          opam pin add -n eliom "git+https://github.com/ocsigen/eliom.git#$ELIOM"
+          opam pin add -n ocsigen-toolkit "git+https://github.com/ocsigen/ocsigen-toolkit.git#$TOOLKIT"
+          opam install dune js_of_ocaml-compiler wasm_of_ocaml-compiler \
+            js_of_ocaml-ppx js_of_ocaml-lwt js_of_ocaml-tyxml tyxml-ppx react \
+            reactiveData eliom ocsigen-toolkit ocsigen-i18n yojson \
+            ppx_deriving_yojson ocamlfind
+
+      - name: Build
+        run: opam exec -- dune build --profile release
+
+      - name: Test
+        run: opam exec -- dune test --profile release
+
+      - name: Collect the files of the site
+        run: |
+          mkdir _site
+          cd _build/default/demo
+          cp -r index.html 404.html style.css *.svg work-sans \
+            main.bc.js main.bc.wasm.js main.bc.wasm.assets "$GITHUB_WORKSPACE/_site"
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  publish:
+    if: github.repository == 'ocsigen/client-only-examples' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish on GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
