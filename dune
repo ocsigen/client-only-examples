@@ -8,4 +8,5 @@
 (alias
  (name default)
  (deps
-  (alias_rec examples/default)))
+  (alias_rec examples/default)
+  (alias_rec demo/default)))

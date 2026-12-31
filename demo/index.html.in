@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OCaml in the browser</title>
+    <meta name="description" content="A guided tour of client-side web programming in OCaml, with Js_of_ocaml, Wasm_of_ocaml and Ocsigen. No server.">
+    <link rel="icon" href="@PATH@ocsigen-bubbles.svg">
+    <style>
+      /* Shown only if the program is slow to load */
+      .loading { margin-top: 20vh; color: #094489; font: 1.2rem system-ui, sans-serif; text-align: center; animation: appear 0.3s 0.5s backwards; }
+      .loading img { display: block; width: 14rem; margin: 0 auto 1.5rem; }
+      @keyframes appear { from { opacity: 0; } }
+    </style>
+    <script>
+      var __eliom_path = "@PATH@";
+      (function () {
+        var key = "ocaml-tour.engine", file = "main.bc.js";
+        try {
+          if (localStorage.getItem(key) == "wasm") {
+            file = "main.bc.wasm.js";
+            // The program writes it again when it starts. If this browser
+            // cannot run it, load the page again, with JavaScript.
+            localStorage.removeItem(key);
+            var retry = function () {
+              if (localStorage.getItem(key) === null) location.reload();
+            };
+            window.addEventListener("error", function (e) {
+              if (e.target == window || e.target == script) retry();
+            }, true);
+            window.addEventListener("unhandledrejection", retry);
+          }
+        } catch (e) { console.warn(e); }
+        var script = document.createElement("script");
+        script.src = __eliom_path + file;
+        document.head.appendChild(script);
+      })();
+    </script>
+  </head>
+  <body>
+    <p class="loading"><img src="@PATH@ocsigen-bubbles-animated.svg" alt="">Loading…</p>
+    <noscript><p class="loading">This site is a program: it needs JavaScript.</p></noscript>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+File "./image.ml", line 3, characters 16-39:
+3 | let page = div [img ~src:"camel.png" ()]
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+Error: This expression has type
+         alt:Html_types.text Tyxml.Html.wrap ->
+         [> Html_types.img ] Tyxml.Html.elt
+       but an expression was expected of type
+         ([< Html_types.div_content_fun ] as 'a) Tyxml.Html.elt =
+           'a Tyxml_html.elt
+Hint: This function application is partial, maybe some arguments are missing.

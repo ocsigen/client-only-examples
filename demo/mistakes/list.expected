@@ -1,0 +1,12 @@
+File "./list.ml", line 3, characters 19-34:
+3 | let shopping = ul [p [txt "Bread"]; p [txt "Cheese"]]
+                       ^^^^^^^^^^^^^^^
+Error: This expression has type
+         ([> Html_types.p ] as 'a) Tyxml.Html.elt = 'a Tyxml_html.elt
+       but an expression was expected of type
+         ([< Html_types.ul_content_fun ] as 'b) Tyxml.Html.elt =
+           'b Tyxml_html.elt
+       Type [> Html_types.p ] = [> `P ] is not compatible with type
+         [< Html_types.ul_content_fun ] =
+           [< `Li of Html_types.li_attrib | `Script | `Template ]
+       The second variant type does not allow tag(s) `P

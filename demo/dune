@@ -1,0 +1,107 @@
+; A web site made only of static files, which shows most of what the examples
+; do. See README.md.
+
+(executable
+ (name main)
+ (modes js wasm)
+ (preprocess
+  (pps
+   js_of_ocaml-ppx
+   ppx_deriving_yojson
+   ocsigen-i18n
+   --
+   --default-module
+   I18n))
+ (libraries ocsigen-toolkit.client highlight i18n unix yojson))
+
+(copy_files# ../examples/24-book-search/{open_library,reading_list}.{ml,mli})
+
+; The site shows its own code
+
+(rule
+ (with-stdout-to
+  sources.ml
+  (run
+   embed/embed.exe
+   %{dep:flower.ml}
+   %{dep:reaction.ml}
+   %{dep:loops.ml}
+   %{dep:drawing.ml}
+   %{dep:budget.ml}
+   %{dep:clock.ml}
+   %{dep:postcard.ml}
+   %{dep:site.ml}
+   %{dep:main.ml}
+   %{dep:navigation.ml}
+   %{dep:transition.ml}
+   %{dep:books.ml}
+   %{dep:apples.ml}
+   %{dep:mandelbrot.ml}
+   %{dep:formula.ml}
+   %{dep:times.ml}
+   %{dep:engine.ml}
+   %{dep:engines.ml}
+   %{dep:storage.ml}
+   %{dep:slider.ml}
+   %{dep:../examples/24-book-search/open_library.ml}
+   %{dep:../examples/24-book-search/reading_list.ml}
+   %{dep:widget_calendar.ml}
+   %{dep:widget_carousel.ml}
+   %{dep:widget_color.ml}
+   %{dep:widget_form.ml}
+   %{dep:widget_picture.ml}
+   %{dep:widget_popup.ml}
+   %{dep:widget_tongue.ml}
+   %{dep:i18n/i18n.tsv}
+   %{dep:mistakes/list.ml}
+   %{dep:mistakes/list.expected}
+   %{dep:mistakes/attribute.ml}
+   %{dep:mistakes/attribute.expected}
+   %{dep:mistakes/image.ml}
+   %{dep:mistakes/image.expected})))
+
+; One style sheet: the ones of the widgets, then the one of the site
+
+(rule
+ (with-stdout-to
+  style.css
+  (progn
+   (cat ../examples/css/ot_carousel.css)
+   (cat ../examples/css/ot_color_picker.css)
+   (cat ../examples/css/ot_datetime.css)
+   (cat ../examples/css/ot_drawer.css)
+   (cat ../examples/css/ot_form.css)
+   (cat ../examples/css/ot_icons.css)
+   (cat ../examples/css/ot_page_transition.css)
+   (cat ../examples/css/ot_picture_uploader.css)
+   (cat ../examples/css/ot_popup.css)
+   (cat ../examples/css/ot_spinner.css)
+   (cat ../examples/css/ot_tongue.css)
+   (cat site.css))))
+
+; DEMO_PATH is the path of the site on its server, with the final slash
+
+(rule
+ (with-stdout-to
+  index.html
+  (run sed "s|@PATH@|%{env:DEMO_PATH=/}|g" %{dep:index.html.in})))
+
+; GitHub Pages sends 404.html for the paths that are not files. The program
+; then finds the page of the URL.
+
+(rule
+ (copy index.html 404.html))
+
+(alias
+ (name default)
+ (deps
+  index.html
+  404.html
+  style.css
+  ocsigen-white.svg
+  ocsigen-bubbles.svg
+  ocsigen-bubbles-animated.svg
+  work-sans/work-sans.woff2
+  work-sans/OFL.txt
+  main.bc.js
+  main.bc.wasm.js))

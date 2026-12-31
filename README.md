@@ -35,12 +35,45 @@ Each example adds one feature to the previous ones:
 | `23-json` | Calling a JSON API: typed decoding with ppx_deriving_yojson, JSON body, headers, errors |
 | `24-book-search` | A complete application: search in a public Web API, several pages, spinner, reactive reading list kept in the browser |
 
+## Demo
+
+`demo` is a web site made only of static files, published at
+<https://ocsigen.org/client-only-examples/>. It shows most of these
+features in a guided tour, in English and in French. Each page has something to
+play with, and the code that does it. It also shows translations with
+ocsigen-i18n, and the choice between JavaScript and WebAssembly at run time. It
+needs the same libraries as the examples, including the unreleased version of
+Eliom: see [Building](#building).
+
+```sh
+dune build
+mkdir -p _build/log-demo
+ocsigenserver -c demo/ocsigen.conf
+```
+
+then open <http://localhost:8080/>. All the URLs without a file must be
+answered with `index.html`: `demo/ocsigen.conf` does it, and GitHub Pages does it
+with `404.html`. If the site is not at the root of its server, give its path when
+you build it:
+
+```sh
+DEMO_PATH=/my-site/ dune build --profile release
+```
+
+`dune test` checks that the compiler still answers what the site says (with OCaml
+5.4 or later).
+
+`.github/workflows/site.yml` builds everything for each pull request, and publishes
+the demo when `main` changes.
+
 ## Building
 
 ```sh
+opam pin add -n eliom git+https://github.com/ocsigen/eliom.git
+opam pin add -n ocsigen-toolkit git+https://github.com/ocsigen/ocsigen-toolkit.git
 opam install dune js_of_ocaml-compiler wasm_of_ocaml-compiler js_of_ocaml-ppx \
   js_of_ocaml-lwt js_of_ocaml-tyxml tyxml-ppx react reactiveData eliom \
-  ocsigen-toolkit yojson ppx_deriving_yojson ocamlfind
+  ocsigen-toolkit ocsigen-i18n yojson ppx_deriving_yojson ocamlfind
 dune build
 ```
 
@@ -51,8 +84,9 @@ optimised, smaller files.
 
 The examples using Eliom (08 and after, except 22) need its standalone mode, for pages
 that no Eliom server sent, `Eliom.Standalone`, and requests with a JSON body
-(for 23): they are not released yet. Build them against a source checkout of
-Eliom with these features, linked as `vendor/eliom` (see below).
+(for 23). They are not released yet: this is why Eliom is pinned to its `master`
+branch. Ocsigen Toolkit is pinned too, for the latest fixes of its widgets with
+WebAssembly.
 
 The Ocsigen Toolkit examples need the style sheets of the Toolkit:
 `examples/css/dune` copies them from the installed package, or from
@@ -93,3 +127,6 @@ driven by automated browser tests.
 
 These examples are in the public domain ([Unlicense](LICENSE)): copy what you
 need.
+
+There are two exceptions in `demo`: the font Work Sans has its own licence
+([OFL](demo/work-sans/OFL.txt)), and the pictures are the logo of Ocsigen.

@@ -1,0 +1,1375 @@
+/* The site. The widgets have their own style sheets, included before. */
+
+/* The blues of ocsigen.org are constants. --accent, and the pale backgrounds and
+   borders of the light theme, come from --hue, which follows a signal of the
+   program: see theme.ml. */
+body {
+    --night: #001a39;
+    --deep: #06305f;
+    --title: #094489;
+    --bright: #099be6;
+    --sky: #64caff;
+    --orange: #ff8d52;
+    --accent: hsl(var(--hue) 100% 45%);
+    --on-accent: white;
+    --soft: hsl(var(--hue) 100% 96%);
+    --background: white;
+    --card: white;
+    --text: #444b54;
+    --muted: #626b76;
+    --border: hsl(var(--hue) 27% 91%);
+    --code: hsl(var(--hue) 33% 98%);
+    --keyword: #00806a;
+    --string: #0e7490;
+    --upper: #0b5cad;
+    --label: #555;
+    --comment: #6a737d;
+    --error: #b93f00;
+    color-scheme: light;
+}
+
+body.dark {
+    --title: #b5d5ff;
+    --accent: hsl(calc(var(--hue) - 11) 100% 70%);
+    --on-accent: var(--night);
+    --soft: #0a2f5c;
+    --background: #001025;
+    --card: var(--night);
+    --text: #dbe3ec;
+    --muted: #9fadbd;
+    --border: #17406f;
+    --code: #000b1a;
+    --keyword: #3fcdb0;
+    --string: #6cc7de;
+    --upper: #7db7f5;
+    --label: #b3bcc7;
+    --comment: #8d98a5;
+    --error: var(--orange);
+    color-scheme: dark;
+}
+
+/* About the same lightness for the eye with all the hues */
+@supports (color: oklch(from red l c h)) {
+    body {
+        --accent: oklch(from hsl(var(--hue) 100% 45%) 0.54 c h);
+    }
+
+    body.dark {
+        --accent: oklch(from hsl(calc(var(--hue) - 11) 100% 70%) 0.8 c h);
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Clip: the banner of the first page is as large as the window */
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background: var(--background);
+    color: var(--text);
+    /* Work Sans: see font.ml */
+    font: 1.05rem/1.6 "Work Sans", system-ui, sans-serif;
+}
+
+main {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--title);
+    font-weight: 400;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+h1 {
+    margin: 0.2rem 0 0.8rem;
+    font-size: clamp(1.9rem, 5vw, 2.8rem);
+}
+
+h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.7rem;
+}
+
+h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+}
+
+strong,
+th {
+    font-weight: 600;
+}
+
+p {
+    max-width: 44rem;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Inside a text, the color is not enough to see them */
+main p a:not(.start) {
+    text-decoration: underline;
+}
+
+small,
+.note {
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: normal;
+}
+
+code {
+    padding: 0.1em 0.3em;
+    border-radius: 4px;
+    background: var(--code);
+    font: 0.92em ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Buttons and fields */
+
+main button,
+main input[type="submit"],
+.ot-popup button,
+.ot-tongue button {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+main button:hover:not(:disabled),
+main input[type="submit"]:hover {
+    border-color: var(--accent);
+}
+
+main button.start-again {
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+main button.start-again:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+main button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+main button.big,
+main input[type="submit"],
+main button[aria-pressed="true"],
+main form button {
+    border-color: transparent;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+}
+
+input:not([type="submit"], [type="range"], [type="checkbox"], [type="file"]),
+textarea {
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--background);
+    color: var(--text);
+    font: inherit;
+}
+
+input[type="range"],
+input[type="checkbox"] {
+    accent-color: var(--accent);
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+/* Header and menu, like those of ocsigen.org */
+
+body > header,
+.screenshot > header {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    height: 4.5rem;
+    padding: 0 1.25rem;
+    background: var(--night);
+    box-shadow: 0 3px 3px rgb(0 0 0 / 0.2);
+    color: white;
+}
+
+.logo {
+    min-width: 0;
+    line-height: 1.2;
+}
+
+.logo a {
+    display: block;
+}
+
+.logo img {
+    display: block;
+    width: 6.25rem;
+}
+
+.brand {
+    overflow: hidden;
+    margin-left: 2.4rem;
+    color: var(--orange);
+    font-size: 1.15rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.progress {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-left: auto;
+    font-size: 0.88rem;
+    white-space: nowrap;
+}
+
+.dots {
+    display: flex;
+}
+
+/* The dots are small, but not the area to click */
+.dot {
+    padding: 0.5rem 0.2rem;
+}
+
+.dot::before {
+    content: "";
+    display: block;
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 2px solid var(--sky);
+    border-radius: 50%;
+}
+
+.dot.done::before {
+    background: var(--sky);
+}
+
+.language,
+.menu,
+.ot-drawer .start-again {
+    border: 1px solid transparent;
+    background: none;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.language {
+    padding: 0.4rem 0.9rem;
+    border-color: rgb(255 255 255 / 0.35);
+    border-radius: 3px;
+}
+
+.language:hover {
+    border-color: white;
+}
+
+.menu {
+    padding: 0 0.4rem;
+    font-size: 1.7rem;
+    line-height: 1.5;
+}
+
+.menu:hover {
+    color: var(--sky);
+}
+
+header :focus-visible,
+.ot-drawer :focus-visible,
+.hero :focus-visible {
+    outline-color: var(--sky);
+}
+
+/* The program opens the drawer with the button of the header */
+.ot-drawer > .ot-dr-toggle-button {
+    display: none;
+}
+
+/* The page does not move when the menu opens */
+html.ot-drawer-open,
+html.ot-drawer-open > body {
+    width: 100%;
+}
+
+/* Above the header and the mission */
+.ot-drawer,
+.ot-drawer-bckgrnd:is(.ot-dr-opening, .ot-dr-open, .ot-dr-closing) {
+    z-index: 10;
+}
+
+.ot-drawer {
+    background: var(--night);
+    color: white;
+}
+
+/* The keyboard must not enter the menu when it is closed */
+.ot-drawer-bckgrnd:not(.ot-dr-opening, .ot-dr-open, .ot-dr-closing) .ot-drawer {
+    visibility: hidden;
+}
+
+.ot-drawer nav {
+    height: 100%;
+    padding: 1rem 1.5rem;
+    overflow-y: auto;
+}
+
+.ot-drawer ol {
+    padding: 0;
+    list-style: none;
+}
+
+.ot-drawer a {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    color: inherit;
+}
+
+.ot-drawer a:hover {
+    color: var(--sky);
+}
+
+.ot-drawer nav > a {
+    font-weight: 600;
+}
+
+.ot-drawer .start-again {
+    margin-bottom: 1rem;
+    padding: 0.5rem 0.75rem;
+    border-color: currentcolor;
+    border-radius: 3px;
+    text-align: left;
+}
+
+.ot-drawer .start-again:hover {
+    color: var(--sky);
+}
+
+.ot-drawer a[aria-current] {
+    color: var(--orange);
+}
+
+.ot-drawer .stop {
+    padding-left: 2.2rem;
+    text-indent: -1.45rem;
+}
+
+.stop::before {
+    content: "○";
+    display: inline-block;
+    width: 1.45rem;
+    text-indent: 0;
+    color: var(--sky);
+}
+
+.stop.done::before {
+    content: "●";
+}
+
+/* Home: deep water, like the page 404 of ocsigen.org */
+
+.hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    gap: 2rem;
+    align-items: center;
+    margin: -2.5rem calc(50% - 50vw) 3rem;
+    padding: 2.5rem max(1.25rem, 50vw - 38.75rem);
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 80% 55% at 50% -10%, rgb(64 190 255 / 0.35), transparent 70%),
+        linear-gradient(var(--deep), var(--night));
+    color: white;
+}
+
+.hero h1 {
+    color: inherit;
+}
+
+.hero img {
+    width: 100%;
+}
+
+/* The bubbles are behind, but they can be clicked */
+.hero > *:not(.bubbles) {
+    position: relative;
+    pointer-events: none;
+}
+
+.hero a {
+    pointer-events: auto;
+}
+
+.lead {
+    font-size: 1.2rem;
+}
+
+.start {
+    display: inline-block;
+    padding: 0.8rem 2.2rem;
+    border-radius: 3px;
+    background: var(--bright);
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.start:hover {
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.4);
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+.bubbles {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+}
+
+.bubbles span {
+    position: absolute;
+    top: 100%;
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 32% 30%,
+        rgb(255 255 255 / 0.85) 0 8%,
+        rgb(150 220 255 / 0.35) 22%,
+        rgb(40 170 240 / 0.12) 60%,
+        rgb(40 170 240 / 0.4) 100%
+    );
+    cursor: pointer;
+    animation: rise var(--time) var(--delay) linear infinite;
+}
+
+/* Easier to catch */
+.bubbles span::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(calc(-100cqh - 100%));
+    }
+}
+
+@media (max-width: 860px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero img {
+        width: min(70%, 18rem);
+        margin: 0 auto;
+    }
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    height: 100%;
+    padding: 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--card);
+    color: inherit;
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.card:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+    transform: translateY(-3px);
+}
+
+.card strong,
+.neighbours strong {
+    color: var(--title);
+    font-size: 1.15rem;
+}
+
+.card.done::after {
+    content: "✓";
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.number {
+    margin: 0;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+main > section {
+    margin-bottom: 3rem;
+}
+
+details {
+    margin-bottom: 0.75rem;
+}
+
+summary {
+    padding: 0.3rem 0;
+    cursor: pointer;
+}
+
+/* The page of a stop */
+
+@media (min-width: 1150px) {
+    main:has(> .lead) {
+        background: url("ocsigen-bubbles.svg") right 1.25rem top 2.2rem / 15rem no-repeat;
+    }
+}
+
+.mission {
+    position: sticky;
+    z-index: 1;
+    top: 5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    align-items: center;
+    margin: 1.5rem 0 2.5rem;
+    padding: 0.7rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    background: var(--soft);
+}
+
+.mission p {
+    margin: 0;
+}
+
+.mission strong {
+    color: var(--accent);
+}
+
+.mission .what {
+    max-width: none;
+    flex: 1 1 14rem;
+}
+
+.mission a {
+    visibility: hidden;
+    font-weight: 600;
+}
+
+.mission.done {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.mission.done strong,
+.mission.done a {
+    visibility: visible;
+    color: inherit;
+}
+
+.mission.done strong::before {
+    content: "✓ ";
+}
+
+.demo {
+    margin: 0 0 3.5rem;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+@media (max-width: 860px) {
+    .two-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.two-columns ~ h3 {
+    margin-top: 1.5rem;
+}
+
+.stage {
+    align-self: start;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--card);
+}
+
+.stage > :first-child {
+    margin-top: 0;
+}
+
+.stage > :last-child {
+    margin-bottom: 0;
+}
+
+.source {
+    max-height: 32rem;
+    margin: 0;
+    padding: 1rem;
+    overflow: auto;
+    border-left: 4px solid var(--sky);
+    border-radius: 0 3px 3px 0;
+    background: var(--code);
+    font: 0.82rem/1.55 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+.source code {
+    padding: 0;
+    background: none;
+    font: inherit;
+}
+
+.source .keyword { color: var(--keyword); }
+.source .string { color: var(--string); }
+.source .upper { color: var(--upper); }
+.source .label { color: var(--label); }
+.source .extension { color: var(--accent); }
+.source .comment { color: var(--comment); font-style: italic; }
+
+.further {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+}
+
+.neighbours {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+}
+
+.neighbours a {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--card);
+    color: inherit;
+}
+
+.neighbours a:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+}
+
+.neighbours a:last-child {
+    text-align: right;
+}
+
+/* The last pages, whose URL can be long */
+
+.visited {
+    padding: 0;
+    list-style: none;
+}
+
+.visited li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Flower and clock */
+
+.flower,
+.clock {
+    display: block;
+    width: min(100%, 18rem);
+    margin: auto;
+}
+
+.flower circle { fill: #f5b301; }
+
+.clock .face {
+    fill: var(--soft);
+    stroke: var(--accent);
+    stroke-width: 4;
+}
+
+.clock line {
+    stroke: var(--text);
+    stroke-linecap: round;
+}
+
+.clock .mark { stroke-width: 2; }
+.clock .hours { stroke-width: 7; }
+.clock .minutes { stroke-width: 4; }
+
+.clock .seconds {
+    stroke: var(--accent);
+    stroke-width: 2;
+}
+
+/* Events */
+
+main button.reaction {
+    width: 100%;
+    min-height: 11rem;
+    font-size: 1.3rem;
+    touch-action: manipulation;
+}
+
+main button.reaction.red {
+    background: #a82020;
+    color: white;
+}
+
+main button.reaction.green {
+    background: #14753a;
+    color: white;
+}
+
+.lane {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+
+.lane p {
+    margin: 0;
+}
+
+.tasks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-height: 1.4rem;
+    margin: 0.4rem 0;
+}
+
+.task {
+    width: 2.4rem;
+    height: 1.4rem;
+    border-radius: 4px;
+    background: linear-gradient(var(--accent) 0 0) 0 / 100% no-repeat var(--soft);
+    animation: fill 1s linear;
+}
+
+@keyframes fill {
+    from {
+        background-size: 0;
+    }
+}
+
+.count {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+/* Drawing. touch-action: a finger draws, and does not scroll the page. */
+
+.board {
+    display: block;
+    width: 100%;
+    height: 22rem;
+    margin-bottom: 1rem;
+    border: 2px dashed var(--border);
+    border-radius: 4px;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.board path {
+    fill: none;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Budget */
+
+.budget {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.chart {
+    width: 9rem;
+}
+
+.chart path {
+    fill: hsl(var(--row) 65% 55%);
+    stroke: var(--card);
+    stroke-width: 0.02;
+}
+
+.budget p {
+    margin: 0;
+}
+
+.total {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.expenses,
+.reading-list {
+    padding: 0;
+    list-style: none;
+}
+
+.expenses li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 4rem auto;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.3rem 0 0.3rem 0.75rem;
+    border-left: 5px solid hsl(var(--row) 65% 55%);
+}
+
+.expenses li + li {
+    margin-top: 0.4rem;
+}
+
+.expenses span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.expenses input {
+    min-width: 0;
+}
+
+.stage form {
+    display: flex;
+    gap: 0.75rem;
+}
+
+/* Widgets */
+
+.gallery {
+    columns: 22rem;
+    column-gap: 1.5rem;
+}
+
+.widget {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--card);
+}
+
+.widget h2 {
+    font-size: 1.2rem;
+}
+
+.widget p {
+    margin: 0.5rem 0;
+}
+
+.widget .stage {
+    padding: 0.5rem 0;
+    border: none;
+}
+
+main button.show-code {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.ot-popup {
+    max-width: min(60rem, 95vw);
+    max-height: 90vh;
+    padding: 1.5rem;
+    border-radius: 4px;
+    background: var(--card);
+}
+
+.ot-popup-background {
+    z-index: 10;
+}
+
+.ot-popup button {
+    margin-right: 0.5rem;
+}
+
+.ot-popup .ot-popup-close {
+    margin: 0;
+    border: none;
+    background: none;
+    font-size: 1.5rem;
+}
+
+/* The page that slides, and the copy of the previous one */
+
+.ot-page-transition-wrapper,
+.ot-page-transition-ss-container {
+    background: var(--background);
+}
+
+.screenshot {
+    position: absolute;
+    width: 100%;
+    min-height: 100%;
+    background: var(--background);
+}
+
+/* Carousel */
+
+.demo-carousel {
+    width: 100%;
+    height: 9rem;
+}
+
+.demo-carousel .ot-carpage > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    background: var(--soft);
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.25rem;
+    background: var(--accent);
+}
+
+.carousel-controls button {
+    border: none;
+    background: none;
+    color: var(--on-accent);
+}
+
+/* The default arrows are characters: these ones are drawn */
+
+.carousel-controls button::before {
+    content: "" !important;
+    display: block;
+    width: 0.7rem;
+    height: 0.7rem;
+    border: solid;
+    border-width: 3px 3px 0 0;
+    transform: rotate(45deg);
+}
+
+.carousel-controls .ot-car-prev::before {
+    transform: rotate(-135deg);
+}
+
+/* Color picker: the site only uses the hue */
+
+.ot-color-picker {
+    height: 2.5rem;
+}
+
+.ot-color-picker-hue-picker {
+    cursor: pointer;
+}
+
+.ot-color-picker-sl-picker {
+    display: none;
+}
+
+/* Toggle */
+
+.stage .ot-toggle {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.stage .ot-toggle > .ot-active,
+.stage .ot-toggle > .ot-inactive {
+    padding: 0.3rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.stage .ot-toggle > .ot-active {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+/* Calendar: the colors of the site */
+
+.ot-c-table {
+    --ot-c-accent: var(--accent);
+    --ot-c-on-accent: var(--on-accent);
+    --ot-c-highlight: var(--soft);
+    --ot-c-background: var(--card);
+    --ot-c-text: var(--text);
+    --ot-c-muted: var(--muted);
+    --ot-c-disabled: color-mix(in srgb, var(--muted) 50%, var(--card));
+    --ot-c-border: var(--border);
+    --ot-c-hover: var(--soft);
+}
+
+/* Form */
+
+.widget .stage:has(.ot-password-container) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+}
+
+.widget .ot-password-container {
+    width: 100%;
+}
+
+.widget .stage input[type="checkbox"] {
+    width: auto;
+}
+
+.widget .ot-password-container > input {
+    border-radius: 3px 0 0 3px;
+}
+
+.widget .ot-password-toggle {
+    align-self: stretch;
+    border-radius: 0 3px 3px 0;
+}
+
+/* The icon is dark */
+.dark .ot-password-toggle {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* Tongue */
+
+.ot-tongue {
+    z-index: 5;
+    border-radius: 4px 4px 0 0;
+    background: var(--soft);
+    touch-action: pan-x;
+}
+
+.tongue-content {
+    padding: 1.5rem 1.5rem 2rem;
+    text-align: center;
+}
+
+.tongue-content p {
+    margin: 0 auto 1rem;
+}
+
+/* Picture uploader. The label is the button: the input is not visible. */
+
+.picture .ot-pup-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+/* Nothing to crop yet */
+.picture .ot-no-file .ot-pup-submit {
+    display: none;
+}
+
+.picture .ot-pup-container {
+    flex-basis: 100%;
+    max-width: 200px;
+    margin: 0.5rem 0;
+}
+
+.picture .ot-pup-input {
+    position: absolute;
+    width: 1px;
+    opacity: 0;
+}
+
+.picture .ot-pup-input-label {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.picture .ot-pup-input-label:focus-within {
+    outline: 3px solid var(--accent);
+}
+
+/* Postcard */
+
+.stage form:has(textarea) {
+    flex-direction: column;
+}
+
+.stage label {
+    display: block;
+}
+
+/* The colors to choose from, and the chosen one */
+.hue {
+    display: block;
+    width: 100%;
+    height: 0.9rem;
+    margin: 0.7rem 0;
+    appearance: none;
+    border-radius: 99px;
+    background: linear-gradient(
+        to right,
+        hsl(0 75% 50%),
+        hsl(60 75% 50%),
+        hsl(120 75% 50%),
+        hsl(180 75% 50%),
+        hsl(240 75% 50%),
+        hsl(300 75% 50%),
+        hsl(360 75% 50%)
+    );
+    cursor: pointer;
+}
+
+/* A browser ignores the whole rule if it does not know one of the selectors */
+.hue::-webkit-slider-thumb {
+    width: 1.8rem;
+    height: 1.8rem;
+    appearance: none;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: hsl(var(--card-hue) 75% 50%);
+    box-shadow: 0 1px 5px rgb(0 0 0 / 0.5);
+}
+
+.hue::-moz-range-thumb {
+    width: 1.8rem;
+    height: 1.8rem;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: hsl(var(--card-hue) 75% 50%);
+    box-shadow: 0 1px 5px rgb(0 0 0 / 0.5);
+}
+
+.postcard {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    max-width: 40rem;
+    min-height: 16rem;
+    margin: 2rem 0;
+    padding: 2rem;
+    overflow-wrap: anywhere;
+    border-radius: 6px;
+    background: linear-gradient(135deg, hsl(var(--card-hue) 80% 90%), hsl(calc(var(--card-hue) + 40) 80% 80%));
+    box-shadow: 0 8px 30px rgb(0 0 0 / 0.2);
+    color: #1c2229;
+    font: italic 1.5rem/1.5 Georgia, serif;
+    transform: rotate(-1.5deg);
+}
+
+.stamp {
+    flex: none;
+    width: 4.5rem;
+    height: 5.5rem;
+    border: 5px dotted white;
+    background: hsl(var(--card-hue) 60% 35%);
+    color: white;
+    font: 3rem/4.6rem Georgia, serif;
+    text-align: center;
+}
+
+/* Books */
+
+.books {
+    padding: 0;
+    list-style: none;
+}
+
+.books li {
+    display: flex;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.books p {
+    margin: 0.2rem 0 0.5rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.cover {
+    flex: none;
+    width: 4rem;
+    min-height: 5.5rem;
+    border-radius: 4px;
+    background: var(--soft);
+}
+
+.cover img {
+    width: 100%;
+    border-radius: 4px;
+}
+
+.reading-list li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.25rem 0;
+}
+
+.error {
+    color: var(--error);
+    font-weight: 600;
+}
+
+/* Languages */
+
+.stage > input[type="range"] {
+    width: 100%;
+}
+
+.apples {
+    min-height: 2.6rem;
+    margin: 0.5rem 0;
+    font-size: 1.6rem;
+}
+
+/* WebAssembly */
+
+.mandelbrot {
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+    cursor: zoom-in;
+}
+
+table:not(.ot-c-table) {
+    width: 100%;
+    margin-bottom: 1rem;
+    border-collapse: collapse;
+}
+
+table:not(.ot-c-table) :is(th, td) {
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+table:not(.ot-c-table) :is(th, td):last-child {
+    padding-right: 0;
+}
+
+/* Small screens */
+
+@media (max-width: 860px) {
+    .dots {
+        display: none;
+    }
+
+    body > header,
+    .screenshot > header {
+        gap: 0.6rem;
+        padding: 0 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    /* The menu shows it */
+    .progress {
+        display: none;
+    }
+
+    .brand {
+        margin-left: 1rem;
+        font-size: 0.95rem;
+    }
+
+    .language {
+        margin-left: auto;
+        padding: 0.3rem 0.6rem;
+    }
+
+    .mission:not(.done) a {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bubbles span,
+    .start,
+    .card {
+        animation: none;
+        transition: none;
+    }
+}

@@ -1,0 +1,7 @@
+(test
+ (name test_highlight)
+ (libraries highlight)
+ (deps
+  (glob_files ../../*.ml))
+ (action
+  (run %{test} %{deps})))

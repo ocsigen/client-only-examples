@@ -1,0 +1,12 @@
+; The texts of the application, in a library of its own because of the module
+; Tyxml, which must not hide the library in the other modules.
+
+(library
+ (name i18n)
+ (modes byte)
+ (libraries eliom.client))
+
+(rule
+ (with-stdout-to
+  i18n.ml
+  (run ocsigen-i18n --tyxml --languages en,fr --input-file %{dep:i18n.tsv})))
