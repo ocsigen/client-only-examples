@@ -34,17 +34,14 @@ let form () =
           ]
       ; F.label
           [ F.txt [%i18n S.postcard_hue]
-            (* Not ~value, which comes before the maximum: the browser would limit it
-             to 100 *)
           ; F.Form.input ~input_type:`Range ~name:hue
               ~a:
                 [ F.a_input_max (`Number 360)
-                ; F.a_value (string_of_int first_hue)
                 ; F.a_class ["hue"]
                 ; R.a_style (React.S.map style chosen_hue)
                 ; Slider.on_move set_hue
                 ]
-              F.Form.int
+              ~value:first_hue F.Form.int
           ]
       ; F.Form.input ~input_type:`Submit ~value:[%i18n S.postcard_send]
           F.Form.string
