@@ -85,8 +85,7 @@ optimised, smaller files.
 The examples using Eliom (08 and after, except 22) need its standalone mode, for pages
 that no Eliom server sent, `Eliom.Standalone`, and requests with a JSON body
 (for 23). They are not released yet: this is why Eliom is pinned to its `master`
-branch. Ocsigen Toolkit is pinned too, for the latest fixes of its widgets with
-WebAssembly.
+branch. Ocsigen Toolkit is pinned too, for the latest fixes of its widgets.
 
 The Ocsigen Toolkit examples need the style sheets of the Toolkit:
 `examples/css/dune` copies them from the installed package, or from

@@ -333,12 +333,6 @@ header :focus-visible,
     display: none;
 }
 
-/* The page does not move when the menu opens */
-html.ot-drawer-open,
-html.ot-drawer-open > body {
-    width: 100%;
-}
-
 /* Above the header and the mission */
 .ot-drawer,
 .ot-drawer-bckgrnd:is(.ot-dr-opening, .ot-dr-open, .ot-dr-closing) {
